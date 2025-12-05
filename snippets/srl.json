@@ -1,0 +1,321 @@
+{
+  "PREFIX declaration": {
+    "prefix": "prefix",
+    "body": [
+      "PREFIX ${1:prefix}: <${2:http://example.org/}>"
+    ],
+    "description": "Declare a namespace prefix"
+  },
+  "BASE declaration": {
+    "prefix": "base",
+    "body": [
+      "BASE <${1:http://example.org/}>"
+    ],
+    "description": "Declare a base IRI"
+  },
+  "RULE with WHERE": {
+    "prefix": "rule",
+    "body": [
+      "RULE { ${1:?s} ${2:?p} ${3:?o} } WHERE {",
+      "\t${4:?s ?p ?o}",
+      "}"
+    ],
+    "description": "Create a RULE with WHERE clause"
+  },
+  "IF-THEN rule": {
+    "prefix": "ifthen",
+    "body": [
+      "IF {",
+      "\t${1:?s ?p ?o}",
+      "} THEN { ${2:?s} ${3:?p} ${4:?o} }"
+    ],
+    "description": "Create an IF-THEN rule"
+  },
+  "Datalog-style rule": {
+    "prefix": "datalog",
+    "body": [
+      "{ ${1:?s} ${2:?p} ${3:?o} } :- {",
+      "\t${4:?s ?p ?o}",
+      "}"
+    ],
+    "description": "Create a datalog-style rule"
+  },
+  "DATA block": {
+    "prefix": "data",
+    "body": [
+      "DATA {",
+      "\t${1:?s ?p ?o} .",
+      "}"
+    ],
+    "description": "Create a DATA block for RDF triples"
+  },
+  "FILTER constraint": {
+    "prefix": "filter",
+    "body": [
+      "FILTER(${1:?var ${2:>} ${3:0}})"
+    ],
+    "description": "Add a FILTER constraint"
+  },
+  "BIND assignment": {
+    "prefix": "bind",
+    "body": [
+      "BIND(${1:expression} AS ${2:?var})"
+    ],
+    "description": "Bind an expression to a variable"
+  },
+  "NOT negation": {
+    "prefix": "not",
+    "body": [
+      "NOT { ${1:?s ?p ?o} }"
+    ],
+    "description": "Negation pattern"
+  },
+  "EXISTS pattern": {
+    "prefix": "exists",
+    "body": [
+      "EXISTS { ${1:?s ?p ?o} }"
+    ],
+    "description": "Test if a pattern exists"
+  },
+  "NOT EXISTS pattern": {
+    "prefix": "notexists",
+    "body": [
+      "NOT EXISTS { ${1:?s ?p ?o} }"
+    ],
+    "description": "Test if a pattern does not exist"
+  },
+  "IN expression": {
+    "prefix": "in",
+    "body": [
+      "${1:?var} IN (${2:value1}, ${3:value2})"
+    ],
+    "description": "Test if a value is in a list"
+  },
+  "NOT IN expression": {
+    "prefix": "notin",
+    "body": [
+      "${1:?var} NOT IN (${2:value1}, ${3:value2})"
+    ],
+    "description": "Test if a value is not in a list"
+  },
+  "TRANSITIVE declaration": {
+    "prefix": "transitive",
+    "body": [
+      "TRANSITIVE(${1:property})"
+    ],
+    "description": "Declare a transitive property"
+  },
+  "SYMMETRIC declaration": {
+    "prefix": "symmetric",
+    "body": [
+      "SYMMETRIC(${1:property})"
+    ],
+    "description": "Declare a symmetric property"
+  },
+  "INVERSE declaration": {
+    "prefix": "inverse",
+    "body": [
+      "INVERSE(${1:property1}, ${2:property2})"
+    ],
+    "description": "Declare inverse properties"
+  },
+  "REFLEXIVE declaration": {
+    "prefix": "reflexive",
+    "body": [
+      "REFLEXIVE(${1:property})"
+    ],
+    "description": "Declare a reflexive property"
+  },
+  "Reified triple": {
+    "prefix": "reified",
+    "body": [
+      "<< ${1:?s} ${2:?p} ${3:?o} >>"
+    ],
+    "description": "Create a reified triple"
+  },
+  "String literal with language": {
+    "prefix": "strlang",
+    "body": [
+      "\"${1:text}\"@${2:en}"
+    ],
+    "description": "String literal with language tag"
+  },
+  "Typed literal": {
+    "prefix": "typed",
+    "body": [
+      "\"${1:value}\"^^${2:xsd:datatype}"
+    ],
+    "description": "Typed literal"
+  },
+  "CONCAT function": {
+    "prefix": "concat",
+    "body": [
+      "CONCAT(${1:?str1}, ${2:?str2})"
+    ],
+    "description": "Concatenate strings"
+  },
+  "STR function": {
+    "prefix": "str",
+    "body": [
+      "STR(${1:?var})"
+    ],
+    "description": "Convert to string"
+  },
+  "STRLEN function": {
+    "prefix": "strlen",
+    "body": [
+      "STRLEN(${1:?str})"
+    ],
+    "description": "Get string length"
+  },
+  "UCASE function": {
+    "prefix": "ucase",
+    "body": [
+      "UCASE(${1:?str})"
+    ],
+    "description": "Convert to uppercase"
+  },
+  "LCASE function": {
+    "prefix": "lcase",
+    "body": [
+      "LCASE(${1:?str})"
+    ],
+    "description": "Convert to lowercase"
+  },
+  "CONTAINS function": {
+    "prefix": "contains",
+    "body": [
+      "CONTAINS(${1:?str}, ${2:?substr})"
+    ],
+    "description": "Test if string contains substring"
+  },
+  "STRSTARTS function": {
+    "prefix": "strstarts",
+    "body": [
+      "STRSTARTS(${1:?str}, ${2:?prefix})"
+    ],
+    "description": "Test if string starts with prefix"
+  },
+  "STRENDS function": {
+    "prefix": "strends",
+    "body": [
+      "STRENDS(${1:?str}, ${2:?suffix})"
+    ],
+    "description": "Test if string ends with suffix"
+  },
+  "REGEX function": {
+    "prefix": "regex",
+    "body": [
+      "REGEX(${1:?str}, \"${2:pattern}\")"
+    ],
+    "description": "Match regular expression"
+  },
+  "IF conditional": {
+    "prefix": "ifexpr",
+    "body": [
+      "IF(${1:condition}, ${2:then}, ${3:else})"
+    ],
+    "description": "Conditional expression"
+  },
+  "COALESCE function": {
+    "prefix": "coalesce",
+    "body": [
+      "COALESCE(${1:?var1}, ${2:?var2})"
+    ],
+    "description": "Return first bound value"
+  },
+  "BOUND function": {
+    "prefix": "bound",
+    "body": [
+      "BOUND(${1:?var})"
+    ],
+    "description": "Test if variable is bound"
+  },
+  "SAMETERM function": {
+    "prefix": "sameterm",
+    "body": [
+      "SAMETERM(${1:?term1}, ${2:?term2})"
+    ],
+    "description": "Test if terms are identical"
+  },
+  "IRI function": {
+    "prefix": "iri",
+    "body": [
+      "IRI(${1:?str})"
+    ],
+    "description": "Construct IRI from string"
+  },
+  "BNODE function": {
+    "prefix": "bnode",
+    "body": [
+      "BNODE(${1:?id})"
+    ],
+    "description": "Construct blank node"
+  },
+  "UUID function": {
+    "prefix": "uuid",
+    "body": [
+      "UUID()"
+    ],
+    "description": "Generate UUID IRI"
+  },
+  "STRUUID function": {
+    "prefix": "struuid",
+    "body": [
+      "STRUUID()"
+    ],
+    "description": "Generate UUID string"
+  },
+  "NOW function": {
+    "prefix": "now",
+    "body": [
+      "NOW()"
+    ],
+    "description": "Get current dateTime"
+  },
+  "Comment header": {
+    "prefix": "header",
+    "body": [
+      "# ${1:Description}",
+      "# Author: ${2:name}",
+      "# Date: ${3:2025-12-05}",
+      ""
+    ],
+    "description": "Add comment header"
+  },
+  "Triple pattern": {
+    "prefix": "triple",
+    "body": [
+      "${1:?s} ${2:?p} ${3:?o} ."
+    ],
+    "description": "Simple triple pattern"
+  },
+  "Property path sequence": {
+    "prefix": "pathseq",
+    "body": [
+      "${1:?s} ${2:prop1}/${3:prop2} ${4:?o} ."
+    ],
+    "description": "Property path sequence"
+  },
+  "Property path alternative": {
+    "prefix": "pathalt",
+    "body": [
+      "${1:?s} ${2:prop1}|${3:prop2} ${4:?o} ."
+    ],
+    "description": "Property path alternative"
+  },
+  "Property path inverse": {
+    "prefix": "pathinv",
+    "body": [
+      "${1:?s} ^${2:prop} ${3:?o} ."
+    ],
+    "description": "Property path inverse"
+  },
+  "Property path transitive": {
+    "prefix": "pathtrans",
+    "body": [
+      "${1:?s} ${2:prop}+ ${3:?o} ."
+    ],
+    "description": "Property path transitive closure"
+  }
+}
