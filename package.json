@@ -3,6 +3,10 @@
   "displayName": "SRL (Shape Rules Language) Support",
   "description": "Syntax highlighting and language support for SHACL 1.2 Shape Rules Language",
   "version": "0.0.1",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/simonstey/srl-language-vscode.git"
+  },
   "engines": {
     "vscode": "^1.106.1"
   },
