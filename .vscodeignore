@@ -1,0 +1,9 @@
+.vscode/**
+.vscode-test/**
+.gitignore
+.roo/**
+vsc-extension-quickstart.md
+AGENTS.md
+*.vsix
+/syntaxes/srl-old.tmLanguage.json
+/language-configuration-old.json

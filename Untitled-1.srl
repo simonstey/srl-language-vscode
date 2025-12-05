@@ -1,0 +1,34 @@
+# Rule Format Example 7: RULE/WHERE with Multiple Head Triples
+# Demonstrates Rule1 with multiple inferred triples
+
+PREFIX ex: <http://example.org/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+# Infer both type and relationship
+RULE {
+    ?person rdf:type ex:Employee .
+    ?person ex:worksFor ?company .
+} WHERE {
+    ?person ex:hasEmployer ?company .
+}
+# Type inference based on property
+IF {
+    ?person ex:age ?age .
+    ?person ex:name ?name .
+} THEN {
+    ?person rdf:type ex:Person .
+}
+
+?x ex:sibling ?y :- ?x ex:parent ?p , ?y ex:parent ?p , FILTER(?x != ?y) .
+
+# Extract username from email
+RULE { ?person :username ?user } WHERE {
+    ?person :email ?email .
+    BIND(STRBEFORE(?email, "@") AS ?user)
+}
+
+# Extract domain from email
+RULE { ?person :emailDomain ?domain } WHERE {
+    ?person :email ?email .
+    BIND(STRAFTER(?email, "@") AS ?domain)
+}

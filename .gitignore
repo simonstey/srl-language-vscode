@@ -1,0 +1,8 @@
+node_modules
+*.vsix
+.env
+/syntaxes/srl-old.tmLanguage.json
+/language-configuration-old.json
+/.roo
+/AGENTS.md
+/vsc-extension-quickstart.md

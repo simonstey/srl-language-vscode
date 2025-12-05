@@ -1,0 +1,56 @@
+{
+  "name": "srl-language",
+  "displayName": "SRL (Shape Rules Language) Support",
+  "description": "Syntax highlighting and language support for SHACL 1.2 Shape Rules Language",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.106.1"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+    "keywords": [
+    "srl",
+    "shacl",
+    "rdf",
+    "semantic web",
+    "shape rules",
+    "rules language",
+    "w3c"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "srl",
+        "aliases": [
+          "SRL",
+          "Shape Rules Language",
+          "SHACL Rules"
+        ],
+        "extensions": [
+          ".srl"
+        ],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./icons/srl-light.svg",
+          "dark": "./icons/srl-dark.svg"
+        }
+      }
+    ],
+    
+    "grammars": [
+      {
+        "language": "srl",
+        "scopeName": "source.srl",
+        "path": "./syntaxes/srl.tmLanguage.json"
+      }
+    ],
+
+    "snippets": [
+      {
+        "language": "srl",
+        "path": "./snippets/srl.json"
+      }
+    ]
+  }
+}
