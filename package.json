@@ -9,7 +9,7 @@
   "categories": [
     "Programming Languages"
   ],
-    "keywords": [
+  "keywords": [
     "srl",
     "shacl",
     "rdf",
@@ -30,14 +30,9 @@
         "extensions": [
           ".srl"
         ],
-        "configuration": "./language-configuration.json",
-        "icon": {
-          "light": "./icons/srl-light.svg",
-          "dark": "./icons/srl-dark.svg"
-        }
+        "configuration": "./language-configuration.json"
       }
     ],
-    
     "grammars": [
       {
         "language": "srl",
@@ -45,7 +40,6 @@
         "path": "./syntaxes/srl.tmLanguage.json"
       }
     ],
-
     "snippets": [
       {
         "language": "srl",
